@@ -1,0 +1,5 @@
+duckdb
+faiss-cpu
+numpy
+google-genai
+python-dotenv
