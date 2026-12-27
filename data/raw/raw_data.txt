@@ -1,0 +1,220 @@
+TÀI LIỆU CHÍNH SÁCH VÀ HỎI ĐÁP - MỌT SÁCH STORE
+Lưu ý: Đây là dữ liệu giả lập. Tên cửa hàng, website, email, hotline, địa chỉ và chính sách đều không có thật.
+
+
+=== 1. THÔNG TIN CỬA HÀNG ===
+
+--- 1.1. Thông tin liên hệ của Mọt Sách Store ---
+Mọt Sách Store là hiệu sách trực tuyến tại Việt Nam.
+Website: https://motsachstore.example
+Email chăm sóc khách hàng: hotro@motsachstore.example
+Hotline: 1900 0000 (8h00 - 17h30, từ Thứ Hai đến Thứ Bảy, trừ ngày lễ, Tết)
+Phím 1: Tư vấn sách và đặt hàng. Phím 2: Tra cứu đơn hàng. Phím 3: Đổi trả, hoàn tiền và hỗ trợ khác.
+
+--- 1.2. Địa chỉ kho nhận hàng đổi trả của Mọt Sách Store ---
+Kho Miền Bắc (nhận hàng của khách ở Miền Bắc và Miền Trung):
+Người nhận: Kho Mọt Sách Miền Bắc. Số điện thoại: 0000 000 001. Địa chỉ: Số 00 Đường Giả Lập Bắc, Quận Cầu Giấy, Hà Nội.
+Kho Miền Nam (nhận hàng của khách ở Miền Nam):
+Người nhận: Kho Mọt Sách Miền Nam. Số điện thoại: 0000 000 002. Địa chỉ: Số 00 Đường Giả Lập Nam, TP. Thủ Đức, TP. Hồ Chí Minh.
+
+
+=== 2. HƯỚNG DẪN MUA HÀNG ===
+
+--- 2.1. Tìm và chọn sách tại Mọt Sách Store ---
+Bước 1: Truy cập https://motsachstore.example.
+Bước 2: Tìm sách theo tên sách, tác giả hoặc thể loại.
+Bước 3: Mở trang sản phẩm để xem tác giả, giá gốc, giá bán hiện tại, tổng lượt bán, số trang, điểm đánh giá, số lượt nhận xét và bình luận của khách.
+Bước 4: Chọn số lượng và bấm "Thêm vào giỏ hàng".
+
+--- 2.2. Đặt hàng tại Mọt Sách Store ---
+Bước 1: Mở giỏ hàng, kiểm tra tên sách và số lượng.
+Bước 2: Đăng nhập, đăng ký tài khoản hoặc mua hàng không cần tài khoản.
+Bước 3: Điền tên, số điện thoại, email và địa chỉ nhận hàng.
+Bước 4: Chọn thêm dịch vụ bọc sách Bookcare nếu cần.
+Bước 5: Chọn phương thức thanh toán.
+Bước 6: Xác nhận đơn hàng. Mọt Sách Store gửi mã đơn hàng qua tin nhắn SMS và email.
+
+--- 2.3. Thay đổi thông tin hoặc hủy đơn hàng ---
+Đơn hàng ở trạng thái "Đặt hàng thành công" hoặc "Đang xử lý": khách tự thay đổi địa chỉ, số điện thoại, người nhận hoặc hủy đơn tại mục "Quản lý đơn hàng". Khách mua không có tài khoản gọi 1900 0000 (phím 2).
+Đơn hàng ở trạng thái "Đã gửi": khách không thể tự thay đổi hoặc hủy. Khách gọi 1900 0000 (phím 3) để được hỗ trợ.
+Đơn đã thanh toán trước được hủy thành công sẽ được hoàn tiền trong 5-7 ngày làm việc.
+
+--- 2.4. Dịch vụ bọc sách Bookcare ---
+Bookcare là dịch vụ bọc bìa sách bằng màng nhựa plastic, giúp hạn chế bụi bẩn, trầy xước và ẩm.
+Phí bọc: 5.000đ mỗi cuốn. Thành viên hạng Kim Cương được bọc miễn phí.
+Khách chọn Bookcare khi đặt hàng. Không thể thêm dịch vụ sau khi đơn đã chuyển sang trạng thái "Đã gửi".
+Sách đã được Mọt Sách Store bọc Bookcare vẫn được đổi trả nếu đáp ứng điều kiện đổi trả.
+
+
+=== 3. CHÍNH SÁCH THANH TOÁN ===
+
+--- 3.1. Các phương thức thanh toán của Mọt Sách Store ---
+1. Thanh toán khi nhận hàng (COD): trả tiền sách, phí vận chuyển và phí dịch vụ (nếu có) cho nhân viên giao hàng.
+2. Thẻ ATM nội địa hoặc Internet Banking.
+3. Thẻ tín dụng hoặc thẻ ghi nợ quốc tế.
+4. Ví điện tử.
+
+--- 3.2. Bảo mật thanh toán ---
+Thanh toán trực tuyến được xử lý qua cổng thanh toán trung gian và mã hóa bằng giao thức SSL/TLS.
+Mọt Sách Store không lưu số thẻ, mã CVV và không bao giờ yêu cầu khách cung cấp mã OTP.
+
+--- 3.3. Thời gian hoàn tiền ---
+Thời gian hoàn tiền là 5-7 ngày làm việc kể từ khi Mọt Sách Store xác nhận yêu cầu hoàn tiền.
+Đơn thanh toán trực tuyến được hoàn về phương thức đã thanh toán. Đơn COD được hoàn bằng chuyển khoản ngân hàng.
+
+
+=== 4. CHÍNH SÁCH GIAO NHẬN - VẬN CHUYỂN ===
+
+--- 4.1. Thời gian giao hàng của Mọt Sách Store ---
+Thời gian giao hàng là 2-4 ngày làm việc, áp dụng cho cả đơn nội thành và liên tỉnh, tính từ khi đơn hàng được xác nhận.
+Trường hợp thiên tai, dịch bệnh hoặc sự cố bất khả kháng làm giao chậm, Mọt Sách Store thông báo cho khách qua SMS hoặc điện thoại.
+
+--- 4.2. Phí vận chuyển ---
+Phí vận chuyển đồng giá toàn quốc: 30.000đ mỗi đơn.
+Miễn phí vận chuyển cho đơn có tiền sách từ 300.000đ trở lên (không tính phí Bookcare).
+
+--- 4.3. Nhận hàng và kiểm tra hàng ---
+Mọt Sách Store không hỗ trợ đồng kiểm (mở hàng kiểm tra trước khi thanh toán).
+Khách chỉ nhận hàng khi gói hàng còn nguyên niêm phong.
+Khách cần quay video liên tục khi mở gói hàng. Video này là bắt buộc khi báo sách hư hỏng do vận chuyển, giao sai hoặc giao thiếu.
+
+--- 4.4. Theo dõi đơn hàng ---
+Khách theo dõi đơn tại mục "Quản lý đơn hàng" hoặc gọi 1900 0000 (phím 2).
+Nếu đơn bị hủy vì không giao được do nguyên nhân khách quan, đơn đã thanh toán trước được hoàn tiền trong 5-7 ngày làm việc.
+
+
+=== 5. CHÍNH SÁCH ĐỔI TRẢ ===
+
+--- 5.1. Thời hạn đổi trả ---
+Khách được yêu cầu đổi trả trong 7 ngày kể từ ngày nhận hàng.
+
+--- 5.2. Các trường hợp được đổi trả ---
+- Sách bị rách, thiếu trang, mất trang, lặp trang hoặc bung gáy do lỗi đóng sách.
+- Sách in ngược, in lệch, in mờ hoặc nhòe chữ không đọc được.
+- Sách bị móp góc, cong bìa, rách bìa hoặc ướt do vận chuyển.
+- Giao sai tên sách, sai tập, sai phiên bản hoặc giao thiếu sách hay quà tặng kèm.
+Mọt Sách Store không đổi trả vì lý do khách đổi ý hoặc không thích nội dung sách.
+
+--- 5.3. Điều kiện và bằng chứng đổi trả ---
+- Có mã đơn hàng.
+- Gửi lại đầy đủ sách và quà tặng kèm (nếu có).
+- Sách không bị khách viết, vẽ, làm bẩn hoặc làm hỏng thêm.
+- Lỗi in hoặc lỗi đóng sách: gửi ảnh chụp rõ vị trí lỗi.
+- Hư hỏng do vận chuyển, giao sai hoặc giao thiếu: gửi ảnh chụp và video mở gói hàng.
+
+--- 5.4. Các trường hợp từ chối đổi trả ---
+- Yêu cầu gửi sau 7 ngày kể từ ngày nhận hàng.
+- Sách hư hỏng do khách sử dụng hoặc bảo quản không đúng cách.
+- Không có mã đơn hàng.
+- Thiếu bằng chứng theo mục 5.3.
+- Đổi ý hoặc không thích nội dung sách.
+
+--- 5.5. Quy trình đổi trả ---
+Bước 1: Gửi mã đơn hàng, mô tả lỗi và bằng chứng đến hotro@motsachstore.example hoặc gọi 1900 0000 (phím 3).
+Bước 2: Chờ Mọt Sách Store xác nhận yêu cầu.
+Bước 3: Đóng gói sách trong hộp cứng hoặc túi chống sốc. Ghi ngoài gói: "ĐỔI TRẢ - Mã đơn hàng - Số điện thoại đặt hàng".
+Bước 4: Gửi về đúng kho. Khách ở Miền Bắc và Miền Trung gửi về Kho Miền Bắc: Số 00 Đường Giả Lập Bắc, Quận Cầu Giấy, Hà Nội (SĐT 0000 000 001). Khách ở Miền Nam gửi về Kho Miền Nam: Số 00 Đường Giả Lập Nam, TP. Thủ Đức, TP. Hồ Chí Minh (SĐT 0000 000 002).
+Bước 5: Kho kiểm tra sách trong 1-2 ngày làm việc sau khi nhận. Nếu hợp lệ, Mọt Sách Store gửi sách thay thế, thời gian giao là 2-4 ngày làm việc.
+
+--- 5.6. Phí vận chuyển đổi trả và hoàn tiền ---
+Với các trường hợp đổi trả hợp lệ, Mọt Sách Store chịu toàn bộ phí vận chuyển hai chiều. Khách báo đơn vị vận chuyển thu phí từ người nhận.
+Mỗi đơn hàng được đổi 01 lần.
+Nếu hết sách thay thế hoặc sách thay thế vẫn lỗi, khách được hoàn tiền trong 5-7 ngày làm việc kể từ khi Mọt Sách Store xác nhận yêu cầu hoàn tiền.
+
+
+=== 6. CHÍNH SÁCH THÀNH VIÊN ===
+
+--- 6.1. Hạng thẻ Bạc ---
+Điều kiện: tổng tiền sách đã mua thành công từ 1.000.000đ trong 12 tháng.
+Quyền lợi: giảm 3% cho sách bán đúng giá gốc và voucher sinh nhật 30.000đ.
+
+--- 6.2. Hạng thẻ Vàng ---
+Điều kiện: tổng tiền sách đã mua thành công từ 3.000.000đ trong 12 tháng.
+Quyền lợi: giảm 5% cho sách bán đúng giá gốc và voucher sinh nhật 70.000đ.
+
+--- 6.3. Hạng thẻ Kim Cương ---
+Điều kiện: tổng tiền sách đã mua thành công từ 7.000.000đ trong 12 tháng.
+Quyền lợi: giảm 8% cho sách bán đúng giá gốc, voucher sinh nhật 150.000đ và bọc Bookcare miễn phí.
+
+--- 6.4. Quy định chung về thẻ thành viên ---
+Hạng thẻ có hiệu lực 12 tháng kể từ ngày đạt hạng. Để giữ hạng, khách cần đạt lại mức chi tiêu của hạng đó trong thời gian hiệu lực.
+Chiết khấu thẻ chỉ áp dụng khi giá bán hiện tại bằng giá gốc, không áp dụng cho sách đang giảm giá.
+Tiền sách không bao gồm phí vận chuyển và phí Bookcare. Đơn bị hủy hoặc hoàn tiền không được tính tích lũy.
+Mỗi thẻ gắn với một số điện thoại, không được chuyển nhượng.
+
+
+=== 7. CÂU HỎI THƯỜNG GẶP (Q&A) ===
+
+--- 7.1. Hỏi đáp: Thời gian giao hàng ---
+Hỏi: Bao lâu tôi nhận được sách?
+Đáp: Mọt Sách Store giao hàng trong 2-4 ngày làm việc, áp dụng cho cả đơn nội thành và liên tỉnh, tính từ khi đơn hàng được xác nhận.
+
+--- 7.2. Hỏi đáp: Phí vận chuyển ---
+Hỏi: Phí giao hàng là bao nhiêu?
+Đáp: Phí đồng giá toàn quốc là 30.000đ mỗi đơn. Đơn có tiền sách từ 300.000đ trở lên (không tính phí Bookcare) được miễn phí vận chuyển.
+
+--- 7.3. Hỏi đáp: Kiểm tra hàng ---
+Hỏi: Tôi có được mở hàng kiểm tra trước khi thanh toán không?
+Đáp: Không. Mọt Sách Store không hỗ trợ đồng kiểm. Bạn hãy quay video liên tục khi mở gói hàng để làm bằng chứng nếu sách hư hỏng do vận chuyển, giao sai hoặc giao thiếu.
+
+--- 7.4. Hỏi đáp: Thời hạn đổi trả ---
+Hỏi: Tôi có bao nhiêu ngày để đổi trả sách?
+Đáp: Bạn được yêu cầu đổi trả trong 7 ngày kể từ ngày nhận hàng.
+
+--- 7.5. Hỏi đáp: Sách lỗi in hoặc thiếu trang ---
+Hỏi: Sách tôi mua bị mất trang hoặc in ngược thì làm sao?
+Đáp: Trong 7 ngày kể từ ngày nhận hàng, bạn gửi mã đơn hàng và ảnh chụp lỗi đến hotro@motsachstore.example hoặc gọi 1900 0000 (phím 3). Mọt Sách Store chịu phí vận chuyển hai chiều nếu yêu cầu hợp lệ.
+
+--- 7.6. Hỏi đáp: Sách móp góc do vận chuyển ---
+Hỏi: Sách giao đến bị móp góc, tôi có được đổi không?
+Đáp: Có. Bạn gửi ảnh chụp và video mở gói hàng trong 7 ngày kể từ ngày nhận hàng. Mọt Sách Store chịu phí vận chuyển hai chiều nếu yêu cầu hợp lệ.
+
+--- 7.7. Hỏi đáp: Đổi ý sau khi mua ---
+Hỏi: Tôi đọc thấy không hay thì có được trả sách không?
+Đáp: Không. Mọt Sách Store không đổi trả vì lý do đổi ý hoặc không thích nội dung sách.
+
+--- 7.8. Hỏi đáp: Địa chỉ gửi sách đổi trả ---
+Hỏi: Tôi gửi sách đổi trả về đâu?
+Đáp: Khách ở Miền Bắc và Miền Trung gửi về Kho Miền Bắc: Số 00 Đường Giả Lập Bắc, Quận Cầu Giấy, Hà Nội (SĐT 0000 000 001). Khách ở Miền Nam gửi về Kho Miền Nam: Số 00 Đường Giả Lập Nam, TP. Thủ Đức, TP. Hồ Chí Minh (SĐT 0000 000 002). Hãy chờ Mọt Sách Store xác nhận yêu cầu trước khi gửi.
+
+--- 7.9. Hỏi đáp: Thời gian hoàn tiền ---
+Hỏi: Bao lâu tôi nhận được tiền hoàn?
+Đáp: Trong 5-7 ngày làm việc kể từ khi Mọt Sách Store xác nhận yêu cầu hoàn tiền.
+
+--- 7.10. Hỏi đáp: Phương thức thanh toán ---
+Hỏi: Mọt Sách Store có những cách thanh toán nào?
+Đáp: Có 4 cách: COD, thẻ ATM nội địa hoặc Internet Banking, thẻ quốc tế, và ví điện tử.
+
+--- 7.11. Hỏi đáp: Hủy đơn hàng ---
+Hỏi: Tôi muốn hủy đơn thì làm thế nào?
+Đáp: Nếu đơn ở trạng thái "Đặt hàng thành công" hoặc "Đang xử lý", bạn hủy tại mục "Quản lý đơn hàng" hoặc gọi 1900 0000 (phím 2) nếu không có tài khoản. Nếu đơn đã gửi, bạn gọi 1900 0000 (phím 3). Đơn đã thanh toán trước được hủy thành công sẽ được hoàn tiền trong 5-7 ngày làm việc.
+
+--- 7.12. Hỏi đáp: Bọc sách Bookcare ---
+Hỏi: Shop có bọc sách không, giá bao nhiêu?
+Đáp: Có. Bookcare là dịch vụ bọc bìa sách bằng nhựa plastic, giá 5.000đ mỗi cuốn, miễn phí cho thành viên Kim Cương. Bạn chọn dịch vụ khi đặt hàng.
+
+--- 7.13. Hỏi đáp: Giá sách và lượt bán ---
+Hỏi: Làm sao biết giá, lượt bán và sách còn hàng không?
+Đáp: Trang sản phẩm hiển thị giá gốc, giá bán hiện tại và tổng lượt bán. Để kiểm tra tình trạng còn hàng / tồn kho hiện tại, bạn vui lòng gọi hotline 1900 0000 (phím 1) để được nhân viên xác nhận.
+
+--- 7.14. Hỏi đáp: Chiết khấu thành viên ---
+Hỏi: Sách đang giảm giá có được giảm thêm theo thẻ thành viên không?
+Đáp: Không. Chiết khấu thẻ chỉ áp dụng cho sách bán đúng giá gốc.
+
+
+=== 8. HƯỚNG DẪN BẢO QUẢN SÁCH ===
+
+--- 8.1. Chống ẩm mốc ---
+Để sách nơi khô ráo, thoáng khí, không kê sát tường ẩm hoặc đặt trực tiếp xuống sàn. Độ ẩm phù hợp khoảng 40-60%. Đặt gói hút ẩm trong tủ kín và thay định kỳ.
+
+--- 8.2. Chống ố vàng và phai màu bìa ---
+Tránh ánh nắng trực tiếp và nguồn nhiệt cao. Rửa và lau khô tay trước khi đọc. Không ăn uống gần sách.
+
+--- 8.3. Chống cong vênh và cong gáy ---
+Dựng sách thẳng đứng, xếp vừa khít, không quá chặt. Sách khổ lớn hoặc quá dày nên đặt nằm ngang. Không mở sách ép phẳng 180 độ quá mạnh, không úp sách đang đọc xuống bàn. Dùng bookmark thay vì gấp góc trang.
+
+--- 8.4. Chống bụi và côn trùng ---
+Lau bụi định kỳ bằng khăn khô mềm hoặc chổi lông. Kiểm tra mối, mọt, gián thường xuyên. Không để thức ăn trong tủ sách.
+
+--- 8.5. Xử lý khi sách bị ướt ---
+Thấm nước nhẹ bằng khăn giấy, không chà xát. Dựng sách, xòe các trang và để khô trước quạt ở nơi thoáng. Không phơi nắng gắt hoặc dùng máy sấy nhiệt cao. Khi sách gần khô, ép phẳng bằng vật nặng để giảm cong.
