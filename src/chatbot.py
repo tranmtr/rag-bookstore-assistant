@@ -6,7 +6,8 @@ from google.genai import types
 from src.config import (
     ENV_PATH,
     LLM_MODEL,
-    MIN_SCORE
+    MIN_SCORE,
+    MAX_HISTORY_MESSAGES
 )
 
 from src.router import QuestionRouter
@@ -22,7 +23,7 @@ Nguyên tắc chống ảo giác (quan trọng nhất):
 - CHỈ sử dụng thông tin nằm trong phần [DỮ LIỆU TRUY XUẤT].
 - Tuyệt đối không tự bịa giá, tác giả, khuyến mãi, hay chính sách không có trong dữ liệu.
 - Khi cần tính tổng tiền hoặc kiểm tra điều kiện (như mức miễn ship 300.000đ), luôn tính con số tổng trước rồi mới kết luận đạt hay chưa đạt.
-
+- Chỉ dùng [LỊCH SỬ HỘI THOẠI] để hiểu ngữ cảnh/đại từ thay thế, mọi số liệu giá/lượt bán/chính sách vẫn bắt buộc lấy từ [DỮ LIỆU TRUY XUẤT] hiện tại.
 Lưu ý nghiệp vụ đặc thù của dữ liệu sách:
 - Nhấn mạnh "Tổng lượt đã bán" là số lượng đã bán từ trước đến nay, KHÔNG phải tồn kho — tuyệt đối không được nói "shop còn X cuốn".
 - Nêu rõ giá hiện tại (và giá gốc nếu sách đang giảm giá) kèm đơn vị VNĐ.
@@ -82,9 +83,21 @@ class BookstoreChatbot:
         for p in policies:
             policies_arr.append(p["content"])
         return "\n\n".join(policies_arr)
+
+    def _format_history(self, history: list[dict] | None) -> str:
+        if not history: return ""
+        lines = []
+        for msg in history[-MAX_HISTORY_MESSAGES:]:
+            label = ""
+            if msg["role"] == "user":
+                label = "Khách"
+            else:
+                label = "Mọt Sách"
+            lines.append(f"{label}: {msg['content'].strip()[:500]}")
+        return "\n".join(lines)
     
-    def ask(self, question: str) -> str:
-        decision = self.router.route(question)
+    def ask(self, question: str, history: list[dict] | None = None) -> str:
+        decision = self.router.route(question, history=history)
         print(f"[Route: {decision.route}]")
         if decision.route == "greeting":
             return "Chào mừng bạn đã đến với Mọt Sách Store <3<3<3"
@@ -126,7 +139,10 @@ class BookstoreChatbot:
                 context_parts.append("[CHÍNH SÁCH]\nKhông tìm thấy quy định phù hợp trong dữ liệu cửa hàng.")
 
         context = "\n\n---\n\n".join(context_parts)
-        user_prompt = f"[DỮ LIỆU TRUY XUẤT]\n{context}\n[CÂU HỎI CỦA KHÁCH]\n{question}"
+        history_text = self._format_history(history)
+        history_block = f"[LỊCH SỬ HỘI THOẠI]\n{history_text}\n\n" if history_text else ""
+        user_prompt = f"{history_block}[DỮ LIỆU TRUY XUẤT]\n{context}\n\n[CÂU HỎI CỦA KHÁCH]\n{question}"
+        
         res = self.client.models.generate_content(
             model=LLM_MODEL,
             contents=user_prompt,
@@ -136,18 +152,29 @@ class BookstoreChatbot:
 
 if __name__ == "__main__":
     bot = BookstoreChatbot()
+    history: list[dict] = []
     print("Mọt Sách: Chào mừng bạn đã đến với Mọt Sách Store <3<3<3")
     try:
         while True:
             q = input("\nBạn: ").strip()
             if not q: continue
             if q.lower() in ("exit", "quit"):
-                print("\nTạm biệt! Hẹn gặp lại bạn nhé!")
+                print("\nMọt Sách: Tạm biệt! Hẹn gặp lại bạn nhé!")
                 break
+            if q.lower() in ("reset", "clear"):
+                history.clear()
+                print("\nMọt Sách: Đã xóa lịch sử trò chuyện.")
+                continue
             try:
-                print("Mọt Sách:", bot.ask(q))
+                answer = bot.ask(q, history=history)
+                print("Mọt Sách:", answer)
+                history.extend([
+                    {"role": "user", "content": q},
+                    {"role": "assistant", "content": answer}
+                ])
+                history = history[-MAX_HISTORY_MESSAGES:]
             except errors.APIError as e:
                 print("Mọt Sách: Mọt đang hơi quá tải một chút, bạn gửi lại sau vài giây nhé!")
                 print(f"[APIError {e.code}]")
     except (KeyboardInterrupt, EOFError):
-        print("\nTạm biệt! Hẹn gặp lại bạn nhé!")
+        print("\nMọt Sách: Tạm biệt! Hẹn gặp lại bạn nhé!")

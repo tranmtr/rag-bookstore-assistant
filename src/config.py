@@ -22,3 +22,4 @@ CHUNKS_JSON_PATH = VECTOR_STORE_DIR / "chunks.json"
 
 LLM_MODEL = "gemini-3.5-flash-lite"
 ROUTER_MODEL = "gemini-3.1-flash-lite"
+MAX_HISTORY_MESSAGES = 6

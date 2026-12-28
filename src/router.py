@@ -7,7 +7,8 @@ from pydantic import BaseModel, Field
 
 from src.config import (
     ENV_PATH,
-    ROUTER_MODEL
+    ROUTER_MODEL,
+    MAX_HISTORY_MESSAGES
 )
 
 ROUTER_SYSTEM_PROMPT = """
@@ -25,6 +26,13 @@ Quy tắc điền tham số:
 - Đặt need_comments = true khi khách hỏi nhận xét, đánh giá chi tiết, review, bình luận.
 - Chọn sort_by: rẻ nhất → price_asc, đắt nhất → price_desc, đánh giá cao nhất → rating, mặc định → best_seller.
 - Khi route là "policy" hoặc "hybrid", tóm gọn ý hỏi chính sách vào policy_query.
+
+Hướng dẫn sử dụng lịch sử chat:
+- Nếu [CÂU HỎI HIỆN TẠI] có từ chỉ định ("cuốn đó", "cuốn thứ 2", "tác giả này", "còn phí ship thì sao?"), dựa vào [LỊCH SỬ HỘI THOẠI] để điền tên sách / tác giả / ngữ cảnh chính sách đầy đủ.
+- Nếu khách đổi sang chủ đề mới hoàn toàn, không kéo theo tên sách/thể loại cũ từ lịch sử.
+- Hỏi chi tiết về 1 cuốn sách cụ thể từ lịch sử (ví dụ: "cuốn đó", "cuốn thứ 2", "quyển đầu tiên"): Chỉ điền tên sách vào keyword (cùng need_comments / policy_query nếu câu hỏi có yêu cầu), để null toàn bộ các bộ lọc danh sách cũ (category, author, min_price, max_price, max_pages).
+- Lọc/tinh chỉnh tiếp trên danh sách vừa tìm (ví dụ: "dưới 100k thôi", "chỉ lấy cuốn dưới 200 trang", "xếp theo đánh giá cao nhất đi"): Giữ lại điều kiện tìm kiếm chính từ lịch sử (như category / author) và cập nhật thêm tiêu chí mới khách vừa nêu.
+- Chuyển sang chủ đề hoặc yêu cầu mới hoàn toàn (ví dụ: "phí ship bao nhiêu?", "tìm sách học tiếng Anh"): Bỏ qua hoàn toàn các tham số cũ trong lịch sử, chỉ trích xuất theo [CÂU HỎI HIỆN TẠI].
 """
 
 class RouteDecision(BaseModel):
@@ -46,7 +54,25 @@ class QuestionRouter:
     def __init__(self):
         load_dotenv(ENV_PATH)
         self.client = genai.Client()
-    def route(self, question: str) -> RouteDecision:
+
+    def _format_history(self, history: list[dict] | None) -> str:
+        if not history: return ""
+        lines = []
+        for msg in history[-MAX_HISTORY_MESSAGES:]:
+            label = ""
+            if msg["role"] == "user":
+                label = "Khách"
+            else:
+                label = "Mọt Sách"
+            lines.append(f"{label}: {msg['content'].strip()[:500]}")
+        return "\n".join(lines)
+    
+    def route(self, question: str, history: list[dict] | None = None) -> RouteDecision:
+        history_text = self._format_history(history)
+        if history_text:
+            contents = f"[LỊCH SỬ HỘI THOẠI]\n{history_text}\n\n[CÂU HỎI HIỆN TẠI]\n{question}"
+        else:
+            contents = question
         config = types.GenerateContentConfig(
             temperature=0.0, 
             system_instruction=ROUTER_SYSTEM_PROMPT,
@@ -55,22 +81,22 @@ class QuestionRouter:
         )
         res = self.client.models.generate_content(
             model=ROUTER_MODEL,
-            contents=question,
+            contents=contents,
             config=config
         )
         return RouteDecision.model_validate_json(res.text)
 
 if __name__ == "__main__":
     questionRouter = QuestionRouter()
+    fake_history = [
+        {"role": "user", "content": "Gợi ý 2 cuốn tiểu thuyết hay"},
+        {"role": "assistant", "content": "1. Cây Cam Ngọt Của Tôi\n2. Nhà Giả Kim"},
+    ]
     test_questions = [
-        "Tìm giúp mình sách tiểu thuyết dưới 100k giá rẻ nhất",
-        "Mọi người nhận xét sao về cuốn Cây Cam Ngọt Của Tôi?",
-        "Sách bị ướt phải làm sao cho đỡ cong?",
-        "Cuốn Nhà Giả Kim giá bao nhiêu và mua mấy cuốn thì được miễn phí ship?",  
-        "Cuốn Nhà Giả Kim hiện trong kho còn bao nhiêu cuốn?",
-        "Bên mình có xuất hóa đơn VAT khi mua sỉ không?",
-        "Cuốn Nhà Giả Kim đã bán được bao nhiêu cuốn rồi?",
-        "Chào shop"
+        "Cuốn thứ 2 mọi người nhận xét thế nào?", 
+        "Cuốn đầu tiên dày bao nhiêu trang?", 
+        "Phí giao hàng toàn quốc bao nhiêu?"
     ]
     for q in test_questions:
-        print(questionRouter.route(q))
+        print(q)
+        print(questionRouter.route(q, history=fake_history))
