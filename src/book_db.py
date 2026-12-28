@@ -27,9 +27,13 @@ class BookDB:
         """
         return self._query(sql_query, [pattern, pattern, pattern, limit])
 
-    def filter_books(self, category=None, author=None, max_price=None, min_price=None, max_pages=None, sort_by="best_seller", limit=5) -> list[dict]:
+    def filter_books(self, keyword=None, category=None, author=None, max_price=None, min_price=None, max_pages=None, sort_by="best_seller", limit=5) -> list[dict]:
         conditions = []
         params = []
+        if keyword and keyword.strip():
+            pattern = f"%{keyword.strip()}%"
+            conditions.append("(title ILIKE ? OR authors ILIKE ? OR category ILIKE ?)")
+            params.extend([pattern, pattern, pattern])
         if category and category.strip():
             conditions.append("category ILIKE ?")
             params.append(f"%{category.strip()}%")

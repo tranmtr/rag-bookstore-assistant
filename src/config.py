@@ -14,7 +14,11 @@ DB_PATH = PROCESSED_DIR / "motsach.duckdb"
 VECTOR_STORE_DIR = PROCESSED_DIR / "vector_store"
 EMBEDDING_MODEL = "gemini-embedding-001"
 EMBEDDING_DIM = 768
+MIN_SCORE = 0.65
 
 ENV_PATH = BASE_DIR / ".env"
 FAISS_INDEX_PATH = VECTOR_STORE_DIR / "index.faiss"
 CHUNKS_JSON_PATH = VECTOR_STORE_DIR / "chunks.json"
+
+LLM_MODEL = "gemini-3.5-flash-lite"
+ROUTER_MODEL = "gemini-3.1-flash-lite"
