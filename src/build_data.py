@@ -8,20 +8,19 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-RAW_DIR = BASE_DIR / "data" / "raw"
-BOOKS_CSV = RAW_DIR / "book_data.csv"
-COMMENTS_CSV =  RAW_DIR / "comments.csv"
-RAW_TEXT_PATH = RAW_DIR / "raw_data.txt"
-
-PROCESSED_DIR = BASE_DIR / "data" / "processed"
-DB_PATH = PROCESSED_DIR / "motsach.duckdb"
-
-
-VECTOR_STORE_DIR = PROCESSED_DIR / "vector_store"
-EMBEDDING_MODEL = "gemini-embedding-001"
-EMBEDDING_DIM = 768
+from src.config import (
+    RAW_TEXT_PATH, 
+    PROCESSED_DIR, 
+    DB_PATH, 
+    BOOKS_CSV, 
+    COMMENTS_CSV, 
+    VECTOR_STORE_DIR, 
+    EMBEDDING_MODEL, 
+    EMBEDDING_DIM,
+    ENV_PATH, 
+    FAISS_INDEX_PATH, 
+    CHUNKS_JSON_PATH
+)
 
 def build_duckdb():
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
@@ -104,7 +103,7 @@ def chunk_raw_text(filepath: Path) -> list[dict]:
     return arr
 
 def build_vector_store(chunks):
-    load_dotenv(BASE_DIR / ".env")
+    load_dotenv(ENV_PATH)
 
     client = genai.Client()
     texts = [c["content"] for c in chunks]
@@ -126,9 +125,9 @@ def build_vector_store(chunks):
     index.add(vectors)
 
     VECTOR_STORE_DIR.mkdir(parents=True, exist_ok=True)
-    faiss.write_index(index, str(VECTOR_STORE_DIR / "index.faiss"))
+    faiss.write_index(index, str(FAISS_INDEX_PATH))
 
-    with open(str(VECTOR_STORE_DIR / "chunks.json"), "w", encoding="utf-8") as f:
+    with open(CHUNKS_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(chunks, f, ensure_ascii=False, indent=2)
 
     assert index.ntotal == len(all_vectors)
