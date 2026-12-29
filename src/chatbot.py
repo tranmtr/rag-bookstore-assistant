@@ -24,6 +24,7 @@ Nguyên tắc chống ảo giác (quan trọng nhất):
 - Tuyệt đối không tự bịa giá, tác giả, khuyến mãi, hay chính sách không có trong dữ liệu.
 - Khi cần tính tổng tiền hoặc kiểm tra điều kiện (như mức miễn ship 300.000đ), luôn tính con số tổng trước rồi mới kết luận đạt hay chưa đạt.
 - Chỉ dùng [LỊCH SỬ HỘI THOẠI] để hiểu ngữ cảnh/đại từ thay thế, mọi số liệu giá/lượt bán/chính sách vẫn bắt buộc lấy từ [DỮ LIỆU TRUY XUẤT] hiện tại.
+
 Lưu ý nghiệp vụ đặc thù của dữ liệu sách:
 - Nhấn mạnh "Tổng lượt đã bán" là số lượng đã bán từ trước đến nay, KHÔNG phải tồn kho — tuyệt đối không được nói "shop còn X cuốn".
 - Nêu rõ giá hiện tại (và giá gốc nếu sách đang giảm giá) kèm đơn vị VNĐ.
@@ -32,17 +33,17 @@ Quy tắc xử lý khi thiếu dữ liệu / ngoài phạm vi:
 - Nếu dữ liệu không có (hoặc thiếu một phần trong câu hỏi kết hợp — ví dụ hỏi thêm tồn kho, mua sỉ, xuất hóa đơn VAT), hãy trả lời phần có dữ liệu, từ chối lịch sự phần thiếu và hướng dẫn gọi hotline 1900 0000 (phím 1).
 
 Cách trình bày tự nhiên:
-- Dùng gạch đầu dòng gọn gàng khi liệt kê nhiều sách hoặc các bước đổi trả/bảo quản.
+- Dùng số thứ tự, gạch đầu dòng gọn gàng khi liệt kê nhiều sách hoặc các bước đổi trả/bảo quản.
 - Không để lộ từ ngữ kỹ thuật nội bộ (như "theo dữ liệu truy xuất", "database", "chunk") — hãy nói tự nhiên như nhân viên cửa hàng thật!
 """
 
 class BookstoreChatbot:
     def __init__(self):
         load_dotenv(ENV_PATH)
-        self.client = genai.Client()
-        self.router = QuestionRouter()
+        self.client = genai.Client(http_options=types.HttpOptions(timeout=20_000))
+        self.router = QuestionRouter(client=self.client)
         self.book_db = BookDB()
-        self.policy_retriever = PolicyRetriever()
+        self.policy_retriever = PolicyRetriever(client=self.client)
 
     def _format_books(self, books: list[dict], comments_map: dict[int, list[dict]] | None = None) -> str:
         books_arr = ["[THÔNG TIN SÁCH]"]
@@ -93,7 +94,7 @@ class BookstoreChatbot:
                 label = "Khách"
             else:
                 label = "Mọt Sách"
-            lines.append(f"{label}: {msg['content'].strip()[:500]}")
+            lines.append(f"{label}: {msg['content'].strip()[:1500]}")
         return "\n".join(lines)
     
     def _prepare(self, question: str, history: list[dict] | None = None, on_status=None) -> dict:
@@ -153,7 +154,7 @@ class BookstoreChatbot:
             }
         if decision.route == "hybrid":
             if not books:
-                context_parts.append("[THÔNG TIN SÁCH]\nKhông tìm thấy sách phù hợp trong dữ liệu cửa - từ chối lịch sự phần này và hướng dẫn khách gọi hotline 1900 0000 (phím 1).")
+                context_parts.append("[THÔNG TIN SÁCH]\nKhông tìm thấy sách phù hợp trong dữ liệu cửa hàng - từ chối lịch sự phần này và hướng dẫn khách gọi hotline 1900 0000 (phím 1).")
             if not policies:
                 context_parts.append("[CHÍNH SÁCH]\nKhông tìm thấy quy định phù hợp trong dữ liệu cửa hàng - từ chối lịch sự phần này và hướng dẫn khách gọi hotline 1900 0000 (phím 1).")
 

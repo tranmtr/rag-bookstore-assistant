@@ -15,8 +15,8 @@ ROUTER_SYSTEM_PROMPT = """
 Bạn là bộ phân loại câu hỏi cho hiệu sách trực tuyến "Mọt Sách Store".
 Phân loại câu hỏi vào đúng 1 trong các route:
 - "book": hỏi thông tin sách, giá, tác giả, thể loại, số trang, tổng lượt bán, điểm đánh giá, bình luận/review. 
-- "policy": hỏi chính sách cửa hàng, đặt/hủy đơn, thanh toán, phí/thời gian giao hàng, đổi trả, hoàn tiền, Bookcare, thẻ thành viên, cách bảo quản sách.  
-- "hybrid": hỏi kết hợp cả sách lẫn chính sách (vừa cần tra sách/giá, vừa cần tra quy định). 
+- "policy": chỉ cần quy định chung, không phụ thuộc cuốn sách cụ thể
+- "hybrid": cần cả thông tin sách cụ thể lẫn quy định/chính sách để trả lời hoặc tính toán
 - "out_of_scope": chọn nhãn này khi TOÀN BỘ câu hỏi nằm ngoài phạm vi (hỏi tồn kho thực tế / hiện còn hàng không / còn bao nhiêu cuốn, mua sỉ, xuất hóa đơn VAT, hoặc chuyện không liên quan hiệu sách). Nếu câu hỏi có ghép thêm ý hợp lệ về sách hoặc chính sách (ví dụ "còn hàng không và giao mất mấy ngày?"), hãy chọn route của phần hợp lệ ("policy" / "book" / "hybrid") và chỉ trích xuất tham số cho phần hợp lệ đó (nhắc rõ: "tổng lượt đã bán" là "book", còn "còn bao nhiêu cuốn trong kho" là "out_of_scope").
 - "greeting" (lời chào hỏi, cảm ơn, tạm biệt như "Chào shop", "Cảm ơn bạn" — để các tham số khác bằng null).
 
@@ -27,15 +27,13 @@ Quy tắc điền tham số:
 - Chọn sort_by: rẻ nhất → price_asc, đắt nhất → price_desc, đánh giá cao nhất → rating, mặc định → best_seller.
 - Khi route là "policy" hoặc "hybrid", tóm gọn ý hỏi chính sách vào policy_query.
 
-Hướng dẫn sử dụng lịch sử chat:
-- Nếu [CÂU HỎI HIỆN TẠI] có từ chỉ định ("cuốn đó", "cuốn thứ 2", "tác giả này", "còn phí ship thì sao?"), dựa vào [LỊCH SỬ HỘI THOẠI] để điền tên sách / tác giả / ngữ cảnh chính sách đầy đủ.
-- Nếu khách đổi sang chủ đề mới hoàn toàn, không kéo theo tên sách/thể loại cũ từ lịch sử.
-- Hỏi chi tiết về 1 cuốn sách cụ thể từ lịch sử (ví dụ: "cuốn đó", "cuốn thứ 2", "quyển đầu tiên"): Chỉ điền tên sách vào keyword (cùng need_comments / policy_query nếu câu hỏi có yêu cầu), để null toàn bộ các bộ lọc danh sách cũ (category, author, min_price, max_price, max_pages).
-- Lọc/tinh chỉnh tiếp trên danh sách vừa tìm (ví dụ: "dưới 100k thôi", "chỉ lấy cuốn dưới 200 trang", "xếp theo đánh giá cao nhất đi"): Giữ lại điều kiện tìm kiếm chính từ lịch sử (như category / author) và cập nhật thêm tiêu chí mới khách vừa nêu.
-- Chuyển sang chủ đề hoặc yêu cầu mới hoàn toàn (ví dụ: "phí ship bao nhiêu?", "tìm sách học tiếng Anh"): Bỏ qua hoàn toàn các tham số cũ trong lịch sử, chỉ trích xuất theo [CÂU HỎI HIỆN TẠI].
+Quy trình xử lý 2 bước:
+- Bước 1 — Điền standalone_question: Nếu [CÂU HỎI HIỆN TẠI] phụ thuộc lịch sử (từ chỉ định này/đó/số 4, lọc tiếp danh sách vừa xem, hoặc đính chính ngắn cho câu ngay trước), viết lại thành 1 câu hỏi độc lập, đầy đủ đối tượng và ý định. Nếu khách đổi sang chủ đề mới (hoặc chưa có lịch sử), giữ nguyên câu hiện tại.
+- Bước 2 — Chọn route và điền tham số từ chính standalone_question: Toàn bộ route, keyword, policy_query và bộ lọc chỉ trích xuất từ standalone_question vừa viết — nhờ đó nếu câu mới chỉ hỏi 1 cuốn cụ thể hay chủ đề mới thì tự động bỏ hết bộ lọc thừa của lượt cũ, còn nếu cần cả giá sách lẫn chính sách thì tự nhận diện hybrid.
 """
 
 class RouteDecision(BaseModel):
+    standalone_question: str = Field(description="Viết lại câu hỏi hiện tại thành 1 câu hỏi độc lập, đầy đủ ngữ cảnh dựa trên lịch sử hội thoại (nếu khách đã đổi chủ đề mới thì giữ nguyên câu hiện tại).")
     route: Literal["book", "policy", "hybrid", "out_of_scope", "greeting"]
     keyword: str | None = Field(default=None, description="chỉ điền tên sách cụ thể hoặc chủ đề hẹp (như 'Cây Cam Ngọt Của Tôi', 'IELTS'); để None nếu khách chỉ lọc theo thể loại/tác giả/giá.")
     max_price: int | None = Field(default=None, description="Giá tối đa tính bằng VNĐ (ví dụ '100k' -> 100000)")
@@ -51,9 +49,11 @@ class RouteDecision(BaseModel):
     )
 
 class QuestionRouter:
-    def __init__(self):
-        load_dotenv(ENV_PATH)
-        self.client = genai.Client()
+    def __init__(self, client: genai.Client | None = None):
+        if client is None:
+            load_dotenv(ENV_PATH)
+            client = genai.Client()
+        self.client = client
 
     def _format_history(self, history: list[dict] | None) -> str:
         if not history: return ""
@@ -64,7 +64,7 @@ class QuestionRouter:
                 label = "Khách"
             else:
                 label = "Mọt Sách"
-            lines.append(f"{label}: {msg['content'].strip()[:500]}")
+            lines.append(f"{label}: {msg['content'].strip()[:1500]}")
         return "\n".join(lines)
     
     def route(self, question: str, history: list[dict] | None = None) -> RouteDecision:

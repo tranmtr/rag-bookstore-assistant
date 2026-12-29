@@ -14,9 +14,11 @@ from src.config import (
 )
 
 class PolicyRetriever:
-    def __init__(self):
-        load_dotenv(ENV_PATH)
-        self.client = genai.Client()
+    def __init__(self, client: genai.Client | None = None):
+        if client is None:
+            load_dotenv(ENV_PATH)
+            client = genai.Client()
+        self.client = client    
         self.index = faiss.read_index(str(FAISS_INDEX_PATH))
         with open(CHUNKS_JSON_PATH, encoding="utf-8") as f:
             self.chunks = json.load(f)
