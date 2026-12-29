@@ -153,9 +153,9 @@ class BookstoreChatbot:
             }
         if decision.route == "hybrid":
             if not books:
-                context_parts.append("[THÔNG TIN SÁCH]\nKhông tìm thấy sách phù hợp trong dữ liệu cửa hàng.")
+                context_parts.append("[THÔNG TIN SÁCH]\nKhông tìm thấy sách phù hợp trong dữ liệu cửa - từ chối lịch sự phần này và hướng dẫn khách gọi hotline 1900 0000 (phím 1).")
             if not policies:
-                context_parts.append("[CHÍNH SÁCH]\nKhông tìm thấy quy định phù hợp trong dữ liệu cửa hàng.")
+                context_parts.append("[CHÍNH SÁCH]\nKhông tìm thấy quy định phù hợp trong dữ liệu cửa hàng - từ chối lịch sự phần này và hướng dẫn khách gọi hotline 1900 0000 (phím 1).")
 
         context = "\n\n---\n\n".join(context_parts)
         history_text = self._format_history(history)

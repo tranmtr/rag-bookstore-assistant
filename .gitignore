@@ -12,3 +12,4 @@ data/processed/
 AGENTS.md
 
 .env
+.pytest_cache/
