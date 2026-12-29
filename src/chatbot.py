@@ -96,18 +96,31 @@ class BookstoreChatbot:
             lines.append(f"{label}: {msg['content'].strip()[:500]}")
         return "\n".join(lines)
     
-    def ask(self, question: str, history: list[dict] | None = None) -> str:
-        decision = self.router.route(question, history=history)
-        print(f"[Route: {decision.route}]")
-        if decision.route == "greeting":
-            return "Chào mừng bạn đã đến với Mọt Sách Store <3<3<3"
-        if decision.route == "out_of_scope":
-            return "Hiện tại Mọt chưa có đủ thông tin để trả lời câu hỏi này của bạn.\nBạn vui lòng gọi đến hotline 1900 0000 (phím 1) để biết thêm thông tin chi tiết nhé."
+    def _prepare(self, question: str, history: list[dict] | None = None, on_status=None) -> dict:
+        def notify(msg): 
+            if on_status: on_status(msg)
+        notify("🧭 Đang phân tích câu hỏi...")
 
+        decision = self.router.route(question, history=history)
+        if decision.route == "greeting":
+            return {
+                "static_answer": "Chào mừng bạn đã đến với Mọt Sách Store <3<3<3", 
+                "route": decision.route, 
+                "books": [],
+                "user_prompt": None
+            }
+        if decision.route == "out_of_scope":
+            return {
+                "static_answer": "Hiện tại Mọt chưa có đủ thông tin để trả lời câu hỏi này của bạn.\nBạn vui lòng gọi đến hotline 1900 0000 (phím 1) để biết thêm thông tin chi tiết nhé.", 
+                "route": decision.route, 
+                "books": [],
+                "user_prompt": None
+            }
         context_parts = []
         books, policies = [], []
 
         if decision.route in ("book", "hybrid"):
+            notify("📚 Đang tìm sách trong kho dữ liệu...")
             books = self.book_db.filter_books(
                 keyword=decision.keyword,
                 category=decision.category,
@@ -119,19 +132,25 @@ class BookstoreChatbot:
             )
             if books:
                 comments_map = {}
-                if decision.need_comments: 
+                if decision.need_comments:
+                    notify("💬 Đang đọc bình luận nổi bật của độc giả...")
                     for b in books[:3]:
                         comments_map[b["product_id"]] = self.book_db.get_book_comments(b["product_id"], limit=3)
                 context_parts.append(self._format_books(books, comments_map))
 
         if decision.route in ("policy", "hybrid"):
+            notify("📄 Đang tra cứu chính sách & hướng dẫn...")
             policies = self.policy_retriever.search(decision.policy_query or question, top_k=3, min_score=MIN_SCORE)
             if policies:
                 context_parts.append(self._format_policies(policies))
 
         if not context_parts:
-            return "Hiện tại Mọt chưa có đủ thông tin để trả lời câu hỏi này của bạn.\nBạn vui lòng gọi đến hotline 1900 0000 (phím 1) để biết thêm thông tin chi tiết nhé."
-
+            return {
+                "static_answer": "Hiện tại Mọt chưa có đủ thông tin để trả lời câu hỏi này của bạn.\nBạn vui lòng gọi đến hotline 1900 0000 (phím 1) để biết thêm thông tin chi tiết nhé.", 
+                "route": decision.route, 
+                "books": [],
+                "user_prompt": None
+            }
         if decision.route == "hybrid":
             if not books:
                 context_parts.append("[THÔNG TIN SÁCH]\nKhông tìm thấy sách phù hợp trong dữ liệu cửa hàng.")
@@ -142,13 +161,36 @@ class BookstoreChatbot:
         history_text = self._format_history(history)
         history_block = f"[LỊCH SỬ HỘI THOẠI]\n{history_text}\n\n" if history_text else ""
         user_prompt = f"{history_block}[DỮ LIỆU TRUY XUẤT]\n{context}\n\n[CÂU HỎI CỦA KHÁCH]\n{question}"
+        notify("✍️ Đang soạn câu trả lời...")
+        return {"route": decision.route, "books": books, "static_answer": None, "user_prompt": user_prompt}
+
+    def ask_with_meta(self, question: str, history: list[dict] | None = None) -> dict:
+        prep = self._prepare(question, history)
+        if prep["static_answer"] is not None:
+            return {"answer": prep["static_answer"], "route": prep["route"], "books": prep["books"]}
         
         res = self.client.models.generate_content(
             model=LLM_MODEL,
-            contents=user_prompt,
-            config=types.GenerateContentConfig(temperature=0.2, system_instruction=CHATBOT_SYSTEM_PROMPT)
+            contents=prep["user_prompt"],
+            config=types.GenerateContentConfig(temperature=0.2, system_instruction=CHATBOT_SYSTEM_PROMPT),
         )
-        return res.text
+        return {"answer": res.text, "route": prep["route"], "books": prep["books"]}
+    
+    def ask(self, question: str, history: list[dict] | None = None) -> str:
+        return self.ask_with_meta(question, history=history)["answer"]
+
+    def ask_stream(self, question: str, history: list[dict] | None = None, on_status=None) -> dict:
+        prep = self._prepare(question, history, on_status=on_status)
+        if prep["static_answer"] is not None:
+            return {"stream": iter([prep["static_answer"]]), "route": prep["route"], "books": prep["books"]}
+        config = types.GenerateContentConfig(temperature=0.2, system_instruction=CHATBOT_SYSTEM_PROMPT)
+        
+        def text_stream():
+            for chunk in self.client.models.generate_content_stream(model=LLM_MODEL, contents=prep["user_prompt"], config=config):
+                if chunk.text:
+                    yield chunk.text
+        
+        return {"stream": text_stream(), "route": prep["route"], "books": prep["books"]}
 
 if __name__ == "__main__":
     bot = BookstoreChatbot()
